@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-live: var(--live);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* XEBL Black & Gold — soft on the eye */
+  --background: oklch(0.13 0.005 260);             /* near black */
+  --foreground: oklch(0.94 0.005 260);
+  --card: oklch(0.17 0.008 260);
+  --card-foreground: oklch(0.94 0.005 260);
+  --popover: oklch(0.17 0.008 260);
+  --popover-foreground: oklch(0.94 0.005 260);
+  --primary: oklch(0.82 0.14 88);                  /* gold */
+  --primary-foreground: oklch(0.13 0.005 260);
+  --secondary: oklch(0.20 0.008 260);
+  --secondary-foreground: oklch(0.94 0.005 260);
+  --muted: oklch(0.18 0.007 260);
+  --muted-foreground: oklch(0.66 0.01 260);
+  --accent: oklch(0.22 0.01 260);
+  --accent-foreground: oklch(0.94 0.005 260);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.24 0.008 260);
+  --input: oklch(0.20 0.008 260);
+  --ring: oklch(0.82 0.14 88);
+
+  --gold: oklch(0.82 0.14 88);
+  --gold-foreground: oklch(0.13 0.005 260);
+  --live: oklch(0.7 0.22 25);
+}
+
+.dark {
+  --background: oklch(0.13 0.005 260);
+  --foreground: oklch(0.94 0.005 260);
+  --card: oklch(0.17 0.008 260);
+  --card-foreground: oklch(0.94 0.005 260);
+  --popover: oklch(0.17 0.008 260);
+  --popover-foreground: oklch(0.94 0.005 260);
+  --primary: oklch(0.82 0.14 88);
+  --primary-foreground: oklch(0.13 0.005 260);
+  --secondary: oklch(0.20 0.008 260);
+  --secondary-foreground: oklch(0.94 0.005 260);
+  --muted: oklch(0.18 0.007 260);
+  --muted-foreground: oklch(0.66 0.01 260);
+  --accent: oklch(0.22 0.01 260);
+  --accent-foreground: oklch(0.94 0.005 260);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.24 0.008 260);
+  --input: oklch(0.20 0.008 260);
+  --ring: oklch(0.82 0.14 88);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body {
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, oklch(0.20 0.04 80 / 0.18) 0%, transparent 55%),
+      radial-gradient(ellipse 700px 400px at 100% 100%, oklch(0.18 0.02 260) 0%, transparent 60%),
+      var(--color-background);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+
+  .text-gold { color: var(--gold); }
+  .bg-gold { background-color: var(--gold); }
+  .border-gold { border-color: var(--gold); }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, oklch(0.88 0.14 88) 0%, oklch(0.72 0.16 75) 100%);
+  }
+  .gold-text {
+    background: linear-gradient(135deg, oklch(0.92 0.13 90) 0%, oklch(0.74 0.16 75) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .panel {
+    background: linear-gradient(180deg, oklch(0.18 0.008 260) 0%, oklch(0.15 0.006 260) 100%);
+    border: 1px solid oklch(0.25 0.01 260);
+    border-radius: var(--radius-lg);
+  }
+
+  .panel-gold-border {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, oklch(0.18 0.008 260) 0%, oklch(0.15 0.006 260) 100%);
+  }
+  .panel-gold-border::before {
+    content: '';
+    position: absolute; inset: 0;
+    padding: 1px; border-radius: inherit;
+    background: linear-gradient(135deg, oklch(0.82 0.14 88 / 0.55), oklch(0.30 0.01 260 / 0.2) 50%, oklch(0.82 0.14 88 / 0.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .live-pulse {
+    animation: livePulse 1.6s ease-in-out infinite;
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 oklch(0.7 0.22 25 / 0.7); }
+    50% { opacity: 0.85; box-shadow: 0 0 0 6px oklch(0.7 0.22 25 / 0); }
+  }
+
+  .scroll-x {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+  }
+  .scroll-x::-webkit-scrollbar { height: 6px; }
+  .scroll-x::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; }
+}
